@@ -609,16 +609,48 @@ def help_page(
     status_filter: str = "",
     project_number: str = ""
 ) -> Page:
-    """Explain how to use the planner."""
+        """Guide first-time users through the print planner."""
     return page(state, "How to use the planner", [
-        "1. Set the printer build volume in millimeters.",
-        "2. Add your part dimensions, material, hours, status, and notes.",
-        "3. Open a project to check fit. Edit it to change its status.",
-        "4. Filter projects by Planning, Ready to Print, or Completed.",
-        "The fit check compares sizes without rotating the part.",
-        "It does not account for supports, adhesion, or clearances.",
-        "Print time is your estimate from a slicer.",
-        "Projects are session data. Keep important information elsewhere."
+        Header("1. Getting started", level=3),
+        "Use the sidebar to open Dashboard, Projects, Add project, "
+        "Printer settings, or Help. Start by setting your printer size.",
+        Button("Open printer settings", settings),
+
+        Header("2. Set your printer dimensions", level=3),
+        "Open Printer settings. Find the usable build volume in your "
+        "printer's manual or slicer. Enter its length, width, and height "
+        "in millimeters, then click Save printer settings.",
+
+        Header("3. Create and save a project", level=3),
+        "Open Add project. Enter a name, the part's three dimensions in "
+        "millimeters, a material, an estimated print time in hours, and "
+        "a status. Notes are optional. Click Save new project.",
+        "Example: Name it Chess piece. Enter 28 mm for length, 28 mm "
+        "for width, and 45 mm for height. Choose PLA and Planning. "
+        "If your slicer estimates 45 minutes, enter 0.75 hours.",
+        "Enter print times manually using your slicer's estimate. "
+        "Projects are stored for the current session, so keep a separate "
+        "copy of anything you want to use later.",
+        Button("Create a project", add_project),
+
+        Header("4. Check whether your part fits", level=3),
+        "After saving, read the fit result on the project details page. "
+        "To check a saved project later, open Projects, select its "
+        "number, and click Open project.",
+        "Each part dimension must fit within the matching printer "
+        "dimension. The check uses the entered orientation and does "
+        "not rotate the part or account for supports or clearance.",
+
+        Header("5. Edit or delete a project", level=3),
+        "Open a project from Projects. To change it, click Edit project "
+        "or status, make your changes, and click Save changes.",
+        "To remove it, click Review deletion, then Yes, delete project. "
+        "Choose Keep project to cancel.",
+
+        Header("6. Filter projects by status", level=3),
+        "Open Projects. Under Filter by status, choose Planning, "
+        "Ready to Print, or Completed, then click Apply filter. "
+        "Choose All and apply the filter again to see every project."
     ], section="Help")
 
 
