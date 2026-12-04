@@ -640,6 +640,7 @@ def help_page(
         "Each part dimension must fit within the matching printer "
         "dimension. The check uses the entered orientation and does "
         "not rotate the part or account for supports or clearance.",
+        "The fit check compares sizes without rotating the part.",
 
         Header("5. Edit or delete a project", level=3),
         "Open a project from Projects. To change it, click Edit project "
