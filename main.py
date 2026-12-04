@@ -609,7 +609,7 @@ def help_page(
     status_filter: str = "",
     project_number: str = ""
 ) -> Page:
-        """Guide first-time users through the print planner."""
+    """Guide first-time users through the print planner."""
     return page(state, "How to use the planner", [
         Header("1. Getting started", level=3),
         "Use the sidebar to open Dashboard, Projects, Add project, "
