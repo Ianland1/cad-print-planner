@@ -31,3 +31,6 @@ Pushes to `main` run the tests and publish the site to GitHub Pages. Deployment
 can also be started manually from **Actions → Deploy main branch as website**.
 Failing tests stop deployment. The deployed site's `dashboard/` contains test
 output, coverage, and the course diagnostics reports.
+
+## Final Project Demonstration Video
+[Watch my demonstration video](https://app.screencastify.com/watch/KX7QoIOtsHWdH4IxhTgQ)
